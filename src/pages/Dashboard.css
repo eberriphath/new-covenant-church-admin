@@ -1,0 +1,148 @@
+.dashboard-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-heading {
+  margin-bottom: 32px;
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 8px;
+  color: #ff6a48;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-heading h1 {
+  margin: 0 0 8px;
+  color: #171717;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+}
+
+.dashboard-heading p:last-child {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  padding: 24px;
+  border: 1px solid #e9e6f4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.stat-card span {
+  display: block;
+  margin-bottom: 15px;
+  color: #666;
+  font-size: 13px;
+}
+
+.stat-card strong {
+  color: #0e005e;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.dashboard-recent {
+  overflow: hidden;
+  border: 1px solid #e9e6f4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dashboard-section-heading {
+  padding: 22px 24px;
+  border-bottom: 1px solid #f0eef5;
+}
+
+.dashboard-section-heading h2 {
+  margin: 0 0 6px;
+  color: #171717;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.dashboard-section-heading p {
+  margin: 0;
+  color: #888;
+  font-size: 12px;
+}
+
+.dashboard-empty {
+  padding: 35px 24px;
+  color: #888;
+  font-size: 14px;
+  text-align: center;
+}
+
+.dashboard-error {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: #fff0ed;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.dashboard-table-wrap {
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dashboard-table th {
+  padding: 16px 20px;
+  background: #faf9fc;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.dashboard-table td {
+  padding: 17px 20px;
+  border-top: 1px solid #f0eef5;
+  color: #444;
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-heading h1 {
+    font-size: 27px;
+  }
+
+  .dashboard-stats {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+
+  .stat-card strong {
+    font-size: 25px;
+  }
+}
