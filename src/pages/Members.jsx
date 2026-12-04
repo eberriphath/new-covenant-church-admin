@@ -1,10 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { apiRequest } from "../services/api";
 import "./Members.css";
 
 function Members() {
+  const [members, setMembers] = useState([]);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const members = [];
+  useEffect(() => {
+    async function fetchMembers() {
+      try {
+        const data = await apiRequest("/members");
+        setMembers(data.members || []);
+      } catch (err) {
+        setError(err.message || "Could not load members.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchMembers();
+  }, []);
 
   const filteredMembers = members.filter((member) =>
     `${member.full_name} ${member.email} ${member.phone}`
@@ -49,13 +66,27 @@ function Members() {
           </thead>
 
           <tbody>
-            {filteredMembers.length > 0 ? (
+            {loading ? (
+              <tr>
+                <td colSpan="5" className="members-empty">
+                  Loading members...
+                </td>
+              </tr>
+            ) : error ? (
+              <tr>
+                <td colSpan="5" className="members-empty">
+                  {error}
+                </td>
+              </tr>
+            ) : filteredMembers.length > 0 ? (
               filteredMembers.map((member) => (
                 <tr key={member.id}>
                   <td>{member.full_name}</td>
                   <td>{member.email}</td>
                   <td>{member.phone}</td>
-                  <td>{member.joined_at}</td>
+                  <td>
+                    {new Date(member.joined_at).toLocaleDateString()}
+                  </td>
                   <td>{member.status}</td>
                 </tr>
               ))

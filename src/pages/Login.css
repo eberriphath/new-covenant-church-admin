@@ -1,3 +1,4 @@
+
 .login-page {
   min-height: 100vh;
   display: flex;
@@ -92,6 +93,7 @@
   color: #171717;
   font-family: inherit;
   font-size: 14px;
+  box-sizing: border-box;
 }
 
 .login-card input:focus {
@@ -99,7 +101,58 @@
   box-shadow: 0 0 0 3px rgba(14, 0, 94, 0.08);
 }
 
-.login-card button {
+/* PASSWORD FIELD */
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  width: 44px !important;
+  height: 44px;
+  padding: 0 !important;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none;
+  color: #777777 !important;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  background: transparent !important;
+  color: #0e005e !important;
+}
+
+.password-toggle:disabled {
+  opacity: 1;
+}
+
+.password-toggle svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* SIGN IN BUTTON */
+
+.login-card form > button[type="submit"] {
   width: 100%;
   padding: 14px;
   border: none;
@@ -113,11 +166,11 @@
   transition: background 0.2s ease;
 }
 
-.login-card button:hover {
+.login-card form > button[type="submit"]:hover {
   background: #1b087f;
 }
 
-.login-card button:disabled {
+.login-card form > button[type="submit"]:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
@@ -133,4 +186,12 @@
   text-align: center;
   color: #888888;
   font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 38px 24px;
+  }
 }
